@@ -1,15 +1,17 @@
-import "../style/Header.css"
-import images from "../images/Logo_Jilai.jpg"
-import { useState } from "react";
-
-
-
+import "../style/Header.css";
+import images from "../images/Logo_Jilai.jpg";
+import { useState, useEffect } from "react";
 
 function Header() {
-
     const [hora, setHora] = useState(() => new Date().toLocaleTimeString());
 
-    setInterval(() => {setHora(new Date().toLocaleTimeString());}, 1000); 
+    useEffect(() => {
+        const intervalo = setInterval(() => {
+            setHora(new Date().toLocaleTimeString());
+        }, 1000);
+
+        return () => clearInterval(intervalo);
+    }, []); 
 
     return (
         <div className='nav-menu'>
@@ -18,7 +20,6 @@ function Header() {
                 <h1>{hora}</h1>
             </div>
         </div>
-
     );
 }
 

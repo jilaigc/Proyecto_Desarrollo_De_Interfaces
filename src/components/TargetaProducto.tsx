@@ -8,7 +8,7 @@ interface TargetaProductoProps {
 }
 
 function TargetaProducto({ title, price, image, category }: TargetaProductoProps) {
-  // Condicional para saber si supera los $50
+  //Para saber si supera los 50
   const esAltoValor = price > 50;
 
   return (
@@ -18,7 +18,6 @@ function TargetaProducto({ title, price, image, category }: TargetaProductoProps
       <p><strong>Categoría:</strong> {category}</p>
       <p><strong>Precio:</strong> ${price}</p>
       
-      {/* Renderizado condicional de la etiqueta de Alto Valor */}
       {esAltoValor && <span className="badge-alto-valor">Activo de Alto Valor</span>}
     </div>
   );
